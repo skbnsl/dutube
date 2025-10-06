@@ -1,0 +1,137 @@
+.menu-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.menu-section {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  position: relative;
+}
+
+.menu-divider {
+  width: 1px;
+  height: 24px;
+  background: #dee2e6;
+  margin: 0 0.25rem;
+}
+
+.menu-bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  background: white;
+  color: #495057;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.menu-bar button:hover:not(:disabled) {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.menu-bar button:active:not(:disabled) {
+  background: #dee2e6;
+  transform: translateY(1px);
+}
+
+.menu-bar button.is-active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.menu-bar button.is-active:hover {
+  background: #5568d3;
+  border-color: #5568d3;
+}
+
+.menu-bar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Link Input */
+.link-input-wrapper {
+  display: flex;
+  gap: 0.25rem;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.5rem;
+  background: white;
+  padding: 0.5rem;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.link-input {
+  padding: 0.5rem;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 250px;
+  outline: none;
+}
+
+.link-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.link-submit,
+.link-cancel {
+  min-width: 32px !important;
+  padding: 0.5rem !important;
+}
+
+.link-submit {
+  background: #667eea !important;
+  color: white !important;
+}
+
+.link-cancel {
+  background: #dc3545 !important;
+  color: white !important;
+}
+
+@media (max-width: 768px) {
+  .menu-bar {
+    gap: 0.25rem;
+    padding: 0.75rem;
+  }
+
+  .menu-bar button {
+    min-width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .link-input-wrapper {
+    left: auto;
+    right: 0;
+  }
+
+  .link-input {
+    min-width: 200px;
+  }
+}
