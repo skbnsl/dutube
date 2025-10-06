@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Text Editor - DuTube</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Rich Text Editor</h1>
+        <div class="editor-wrapper">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <!-- Text Formatting Group -->
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" data-command="bold" title="Bold (Ctrl+B)">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="italic" title="Italic (Ctrl+I)">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="underline" title="Underline (Ctrl+U)">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="strikeThrough" title="Strikethrough">
+                        <i class="fas fa-strikethrough"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <!-- Heading Group -->
+                <div class="toolbar-group">
+                    <select class="toolbar-select" data-command="formatBlock">
+                        <option value="">Paragraph</option>
+                        <option value="h1">Heading 1</option>
+                        <option value="h2">Heading 2</option>
+                        <option value="h3">Heading 3</option>
+                        <option value="h4">Heading 4</option>
+                        <option value="h5">Heading 5</option>
+                        <option value="h6">Heading 6</option>
+                    </select>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <!-- List Group -->
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" data-command="insertUnorderedList" title="Bullet List">
+                        <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="insertOrderedList" title="Numbered List">
+                        <i class="fas fa-list-ol"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <!-- Alignment Group -->
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" data-command="justifyLeft" title="Align Left">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="justifyCenter" title="Align Center">
+                        <i class="fas fa-align-center"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="justifyRight" title="Align Right">
+                        <i class="fas fa-align-right"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="justifyFull" title="Justify">
+                        <i class="fas fa-align-justify"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <!-- Insert Group -->
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" data-command="createLink" title="Insert Link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="unlink" title="Remove Link">
+                        <i class="fas fa-unlink"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="insertImage" title="Insert Image">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="insertTable" title="Insert Table">
+                        <i class="fas fa-table"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <!-- History Group -->
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" data-command="undo" title="Undo (Ctrl+Z)">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="redo" title="Redo (Ctrl+Y)">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <!-- Color Group -->
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn color-btn" data-command="foreColor" title="Text Color">
+                        <i class="fas fa-font"></i>
+                        <input type="color" class="color-picker" id="textColor" value="#000000">
+                    </button>
+                    <button type="button" class="toolbar-btn color-btn" data-command="hiliteColor" title="Highlight Color">
+                        <i class="fas fa-highlighter"></i>
+                        <input type="color" class="color-picker" id="highlightColor" value="#ffff00">
+                    </button>
+                </div>
+
+                <div class="toolbar-separator"></div>
+
+                <!-- Additional Tools -->
+                <div class="toolbar-group">
+                    <button type="button" class="toolbar-btn" data-command="removeFormat" title="Clear Formatting">
+                        <i class="fas fa-remove-format"></i>
+                    </button>
+                    <button type="button" class="toolbar-btn" data-command="insertHorizontalRule" title="Insert Horizontal Line">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor Content Area -->
+            <div class="editor-content" contenteditable="true" id="editor">
+                <p>Start typing your content here...</p>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <span class="word-count">Words: <span id="wordCount">4</span></span>
+                <span class="char-count">Characters: <span id="charCount">32</span></span>
+            </div>
+        </div>
+
+        <!-- Modal for Link Insertion -->
+        <div id="linkModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Insert Link</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <label for="linkText">Link Text:</label>
+                    <input type="text" id="linkText" placeholder="Enter link text">
+                    <label for="linkUrl">URL:</label>
+                    <input type="url" id="linkUrl" placeholder="https://example.com">
+                    <label>
+                        <input type="checkbox" id="linkTarget"> Open in new tab
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelLink">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="insertLink">Insert Link</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Image Insertion -->
+        <div id="imageModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Insert Image</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <label for="imageUrl">Image URL:</label>
+                    <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+                    <label for="imageAlt">Alt Text:</label>
+                    <input type="text" id="imageAlt" placeholder="Describe the image">
+                    <label for="imageWidth">Width (optional):</label>
+                    <input type="number" id="imageWidth" placeholder="300">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelImage">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="insertImageBtn">Insert Image</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Table Insertion -->
+        <div id="tableModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Insert Table</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <label for="tableRows">Rows:</label>
+                    <input type="number" id="tableRows" value="3" min="1" max="20">
+                    <label for="tableCols">Columns:</label>
+                    <input type="number" id="tableCols" value="3" min="1" max="10">
+                    <label>
+                        <input type="checkbox" id="tableHeaders" checked> Include headers
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelTable">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="insertTableBtn">Insert Table</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
