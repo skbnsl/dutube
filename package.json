@@ -1,0 +1,21 @@
+{
+  "name": "rich-text-editor",
+  "version": "1.0.0",
+  "description": "A rich text editor with features similar to CKEditor 5",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "rich-text-editor",
+    "wysiwyg",
+    "editor",
+    "html",
+    "contenteditable"
+  ],
+  "author": "Rich Text Editor",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
