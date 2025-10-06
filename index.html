@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Text Editor - CKEditor 5 Style</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-container">
+        <div class="toolbar">
+            <!-- Text Formatting -->
+            <button id="bold" class="toolbar-btn" title="Bold">
+                <strong>B</strong>
+            </button>
+            <button id="italic" class="toolbar-btn" title="Italic">
+                <em>I</em>
+            </button>
+            <button id="underline" class="toolbar-btn" title="Underline">
+                <u>U</u>
+            </button>
+            <button id="strikethrough" class="toolbar-btn" title="Strikethrough">
+                <s>S</s>
+            </button>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Headings -->
+            <select id="heading" class="toolbar-select" title="Heading">
+                <option value="">Normal</option>
+                <option value="h1">Heading 1</option>
+                <option value="h2">Heading 2</option>
+                <option value="h3">Heading 3</option>
+                <option value="h4">Heading 4</option>
+                <option value="h5">Heading 5</option>
+                <option value="h6">Heading 6</option>
+            </select>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Lists -->
+            <button id="unordered-list" class="toolbar-btn" title="Unordered List">
+                •
+            </button>
+            <button id="ordered-list" class="toolbar-btn" title="Ordered List">
+                1.
+            </button>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Alignment -->
+            <button id="justify-left" class="toolbar-btn" title="Align Left">
+                ←
+            </button>
+            <button id="justify-center" class="toolbar-btn" title="Align Center">
+                ↔
+            </button>
+            <button id="justify-right" class="toolbar-btn" title="Align Right">
+                →
+            </button>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Links and Media -->
+            <button id="link" class="toolbar-btn" title="Insert Link">
+                🔗
+            </button>
+            <button id="image" class="toolbar-btn" title="Insert Image">
+                🖼️
+            </button>
+            <button id="table" class="toolbar-btn" title="Insert Table">
+                📋
+            </button>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Code -->
+            <button id="code" class="toolbar-btn" title="Code Block">
+                &lt;/&gt;
+            </button>
+            <button id="inline-code" class="toolbar-btn" title="Inline Code">
+                `
+            </button>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Undo/Redo -->
+            <button id="undo" class="toolbar-btn" title="Undo">
+                ↶
+            </button>
+            <button id="redo" class="toolbar-btn" title="Redo">
+                ↷
+            </button>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Special Actions -->
+            <button id="clear" class="toolbar-btn" title="Clear Formatting">
+                🗑️
+            </button>
+        </div>
+
+        <div class="editor-content" contenteditable="true" spellcheck="false">
+            <p>Welcome to the Rich Text Editor!</p>
+            <p>Start typing here to see the editor in action. You can format text, create lists, insert links, images, and tables.</p>
+            <p>Try using the toolbar buttons above to explore all the features.</p>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-info">
+                <span id="word-count">Words: 0</span>
+                <span id="char-count">Characters: 0</span>
+            </div>
+            <div class="editor-info">
+                <span>Rich Text Editor - CKEditor 5 Style</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="editor.js"></script>
+</body>
+</html>
