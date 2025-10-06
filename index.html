@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rich Text Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Rich Text Editor</h1>
+      <div class="header-actions">
+        <button id="toggle-source" type="button" title="Toggle source view (HTML)">Source</button>
+        <button id="export-html" type="button" title="Export HTML">Export</button>
+      </div>
+    </header>
+
+    <div class="toolbar" role="toolbar" aria-label="Editor toolbar">
+      <div class="group" aria-label="Undo/Redo">
+        <button data-command="undo" title="Undo (Ctrl+Z)">↶</button>
+        <button data-command="redo" title="Redo (Ctrl+Y)">↷</button>
+      </div>
+
+      <div class="group" aria-label="Text style">
+        <button data-command="bold" aria-pressed="false" title="Bold (Ctrl+B)"><strong>B</strong></button>
+        <button data-command="italic" aria-pressed="false" title="Italic (Ctrl+I)"><em>I</em></button>
+        <button data-command="underline" aria-pressed="false" title="Underline (Ctrl+U)"><u>U</u></button>
+        <button data-command="strikeThrough" aria-pressed="false" title="Strikethrough (Ctrl+Shift+X)"><s>S</s></button>
+      </div>
+
+      <div class="group" aria-label="Blocks">
+        <label class="select">
+          <span class="sr-only">Block type</span>
+          <select id="block-format" title="Block type">
+            <option value="p">Paragraph</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+            <option value="blockquote">Blockquote</option>
+            <option value="pre">Code block</option>
+          </select>
+        </label>
+        <button data-command="removeFormat" title="Clear formatting">Clear</button>
+      </div>
+
+      <div class="group" aria-label="Lists and Indent">
+        <button data-command="insertUnorderedList" aria-pressed="false" title="Bulleted list">• List</button>
+        <button data-command="insertOrderedList" aria-pressed="false" title="Numbered list">1. List</button>
+        <button data-command="outdent" title="Decrease indent">Outdent</button>
+        <button data-command="indent" title="Increase indent">Indent</button>
+      </div>
+
+      <div class="group" aria-label="Alignment">
+        <button data-command="justifyLeft" title="Align left">Left</button>
+        <button data-command="justifyCenter" title="Align center">Center</button>
+        <button data-command="justifyRight" title="Align right">Right</button>
+        <button data-command="justifyFull" title="Justify">Justify</button>
+      </div>
+
+      <div class="group" aria-label="Links and Media">
+        <button data-action="createLink" title="Insert link (Ctrl+K)">Link</button>
+        <button data-action="unlink" title="Remove link">Unlink</button>
+        <button data-action="insertImageUrl" title="Insert image by URL">Image URL</button>
+        <label class="file-btn" title="Insert image from file">
+          <input id="image-file-input" type="file" accept="image/*" />
+          Image File
+        </label>
+        <button data-action="insertTable" title="Insert table">Table</button>
+      </div>
+
+      <div class="group" aria-label="Colors">
+        <label class="color-input" title="Text color">
+          <span class="sr-only">Text color</span>
+          <input id="fore-color" type="color" />
+          A
+        </label>
+        <label class="color-input" title="Background color">
+          <span class="sr-only">Background color</span>
+          <input id="back-color" type="color" />
+          ⧉
+        </label>
+      </div>
+
+      <div class="group" aria-label="Paste">
+        <label class="toggle" title="Paste as plain text">
+          <input id="paste-plain-toggle" type="checkbox" />
+          Paste as text
+        </label>
+      </div>
+    </div>
+
+    <main class="editor-wrap">
+      <div id="editor" class="editor" contenteditable="true" spellcheck="true" aria-label="Editor" data-placeholder="Start typing..."></div>
+      <textarea id="source-view" class="source-view" aria-label="HTML source"></textarea>
+    </main>
+
+    <footer class="statusbar" aria-live="polite">
+      <div><strong>Words:</strong> <span id="word-count">0</span></div>
+      <div><strong>Chars:</strong> <span id="char-count">0</span></div>
+      <div><strong>Selection:</strong> <span id="selection-info">—</span></div>
+    </footer>
+
+    <script src="editor.js"></script>
+  </body>
+</html>
